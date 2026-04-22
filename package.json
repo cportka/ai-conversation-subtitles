@@ -9,11 +9,11 @@
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
     "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
-    "clean": "rm -rf node_modules package-lock.json",
+    "clean": "rm -rf node_modules package-lock.json"
   },
   "keywords": [],
   "author": "",
-  "license": "SEE LICENSE IN LICENSE.txt"
+  "license": "SEE LICENSE IN LICENSE.txt",
   "dependencies": {
   },
   "devDependencies": {
@@ -26,10 +26,7 @@
   "jest": {
     "testEnvironment": "node",
     "transform": {},
-    "extensionsToTreatAsEsm": [".js"],
-    "moduleNameMapper": {
-      "^(\\.{1,2}/.*)\\.js$": "$1"
-    },
+
     "coverageDirectory": "./coverage",
     "collectCoverageFrom": [
       "src/**/*.js",

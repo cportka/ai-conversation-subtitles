@@ -2,17 +2,18 @@
 // import { transcribeAudio } from './whisperApi'; // or local whisper runner
 
 export function startTranscription(callback) {
-  // Mock implementation of the microphone stream
- const texts = ['hello?', 'how are you?', 'I am fine.', 'what about you?', 'goodbye!'];
-
+  // Mock implementation: cycles through sample utterances every 5 seconds.
+  const texts = ['hello?', 'how are you?', 'I am fine.', 'what about you?', 'goodbye!'];
   let index = 0;
-  while (true) {
-    setTimeout(() => {
-      (index >= texts.length) ? index = 0 : index++;
-      const text = texts[index];
-      callback(text);
-    }, 5000); // in milliseconds
-  }
+
+  const intervalId = setInterval(() => {
+    if (index >= texts.length) index = 0;
+    callback(texts[index]);
+    index++;
+  }, 5000);
+
+  // Return a stop function so callers can clean up.
+  return () => clearInterval(intervalId);
 
   /*
   const microphone = mic({
@@ -23,11 +24,8 @@ export function startTranscription(callback) {
 
   const micInputStream = microphone.getAudioStream();
   micInputStream.on('data', async (data) => {
-    // Pass chunk to local or remote STT
     const text = await transcribeAudio(data);
-    if (text) {
-      callback(text);
-    }
+    if (text) callback(text);
   });
   microphone.start();
   */
