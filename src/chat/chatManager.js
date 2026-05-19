@@ -1,29 +1,40 @@
-const { Configuration, OpenAIApi } = require('openai');
+import OpenAI from 'openai';
+import { config } from '../../config/config.js';
 
-const configuration = new Configuration({
-  apiKey: process.env.OPENAI_API_KEY
-});
-const openai = new OpenAIApi(configuration);
+let client = null;
 
-const conversationContext = []; // store recent user & AI messages
+function getClient() {
+  if (!client) {
+    client = new OpenAI({ apiKey: config.openai.apiKey });
+  }
+  return client;
+}
 
-async function getChatGPTResponse(userMessage) {
-  // push user message
-  conversationContext.push({ role: 'user', content: userMessage });
+// Exported so tests can inject a different client without env vars.
+export function setClient(c) {
+  client = c;
+}
 
-  const response = await openai.createChatCompletion({
-    model: 'gpt-3.5-turbo',
-    messages: conversationContext,
-    temperature: 0.7
+const conversationHistory = [];
+
+export async function getChatGPTResponse(userMessage) {
+  conversationHistory.push({ role: 'user', content: userMessage });
+
+  // Keep context window bounded
+  const recent = conversationHistory.slice(-config.openai.maxContextTurns * 2);
+
+  const completion = await getClient().chat.completions.create({
+    model: config.openai.model,
+    messages: recent,
+    temperature: config.openai.temperature,
   });
 
-  const aiMessage = response.data.choices[0].message.content;
-  // push AI message
-  conversationContext.push({ role: 'assistant', content: aiMessage });
+  const aiMessage = completion.choices[0].message.content;
+  conversationHistory.push({ role: 'assistant', content: aiMessage });
 
   return aiMessage;
 }
 
-module.exports = {
-  getChatGPTResponse
-};
+export function clearHistory() {
+  conversationHistory.length = 0;
+}

@@ -15,18 +15,18 @@
   "author": "",
   "license": "SEE LICENSE IN LICENSE.txt",
   "dependencies": {
+    "openai": "^6.38.0"
   },
   "devDependencies": {
-    "jest": "^29.7.0",
-    "prettier": "^3.0.0",
     "eslint": "^8.45.0",
     "eslint-config-prettier": "^8.8.0",
-    "eslint-plugin-jest": "^27.2.3"
+    "eslint-plugin-jest": "^27.2.3",
+    "jest": "^29.7.0",
+    "prettier": "^3.0.0"
   },
   "jest": {
     "testEnvironment": "node",
     "transform": {},
-
     "coverageDirectory": "./coverage",
     "collectCoverageFrom": [
       "src/**/*.js",
